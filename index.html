@@ -363,6 +363,23 @@
             object-fit: cover !important;
         }
 
+        /* Figures that must be shown whole (not cropped to 4:3) */
+        .research-card .research-image.fit-contain img {
+            object-fit: contain !important;
+            background: #fff;
+        }
+
+        .img-credit {
+            position: absolute;
+            right: 0;
+            top: 0;
+            padding: 0.2rem 0.6rem;
+            background: rgba(254, 253, 251, 0.9);
+            color: var(--earth);
+            font-size: 0.75rem;
+            font-style: italic;
+        }
+
         .research-card:hover .research-image img {
             transform: scale(1.05);
         }
@@ -534,6 +551,26 @@
             max-height: 100%;
             border: 3px solid var(--sage);
             box-shadow: 0 8px 30px var(--shadow);
+        }
+
+        /* Captioned slides: image on top, caption underneath
+           (same italic style as the Featured Video caption) */
+        .carousel-item.captioned {
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .carousel-item.captioned img {
+            max-height: calc(100% - 4.5rem);
+        }
+
+        .carousel-item.captioned figcaption {
+            max-width: 680px;
+            text-align: center;
+            color: var(--earth);
+            font-style: italic;
+            font-size: 0.95rem;
+            line-height: 1.5;
         }
 
         .carousel-caption {
@@ -1196,7 +1233,7 @@
             <ul class="nav-links">
                 <li><a href="#about" class="active">About</a></li>
                 <li><a href="#research">Research</a></li>
-                <li><a href="#art">Art & Outreach</a></li>
+                <li><a href="#art">Teaching & Outreach</a></li>
                 <li><a href="#publications">Publications</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -1211,8 +1248,8 @@
                     <div class="hero-text">
                         <h1>Elizabeth G. Postema, PhD</h1>
                         <p class="subtitle">Postdoctoral Researcher, Field Museum</p>
-                        <p>Insects are among the most diverse and abundant organisms on earth. I study the pressures that produce and maintain this diversity, with a specific focus on insect color and behavior. I am also interested in how insect traits and communities are shifting in response to changing environmental conditions.</p> 
-			<p>To answer these questions, I draw on long-term datasets from natural history collections, build AI tools to extract traits from thousands of specimen images, and run experiments in the field and lab.</p>
+                        <p>Insects are among the most diverse and abundant organisms on Earth. I study the factors that produce and maintain this diversity, with a focus on insect color and behavior. Much of my research is driven by one core question: <strong>why do insects look and act the way they do?</strong> This leads naturally to a second question: how are those traits shifting in response to human activity, from rising temperatures to urbanization?</p>
+			<p>To answer these questions, I work with rich, long-term datasets from natural history collections; I build AI tools to extract traits from thousands of specimen images; and I run experiments with both real and model insects in the field.</p>
                         <div class="contact-buttons">
                             <a href="#contact" class="btn primary">Get in Touch</a>
                             <a href="#publications" class="btn">View Publications</a>
@@ -1260,16 +1297,17 @@
                         </div>
                     </div>
 
-                    <!-- 2. AI-Powered Specimen Digitization (second) -->
+                    <!-- 2. Computer Vision (AI) for Insect Ecology -->
                     <div class="research-card">
                         <div class="research-image">
-                            <img src="photos/drawerdissect.png" alt="DrawerDissect detection and segmentation models help crop and mask specimens">
+                            <img src="photos/substrate-seg.png" alt="Semantic segmentation of a tiger beetle photo, labeling the beetle, vegetation, plant debris, pebbles, and soil">
                         </div>
                         <div class="research-content">
-                            <h3>AI-Powered Specimen Phenotyping</h3>
-                            <p>Insect collections are a treasure trove of biological data. The scale of these collections, however, is as much a challenge as it is an opportunity. At the Field Museum, I led the development of DrawerDissect: an open-source python & AI-based workflow to photograph and extract data from thousands of insect specimens at a time. With this and other AI-based pipelines, I investigate the ecology and evolution of insect phenotypic traits - within and across species.</p>
+                            <h3>Computer Vision (AI) for Insect Ecology</h3>
+                            <p>Insect collections are a treasure trove of biological data. The scale of these collections, however, is as much a challenge as it is an opportunity. At the Field Museum, I led the development of DrawerDissect: an open-source python & AI-based workflow to photograph and extract data from thousands of insect specimens at a time. With this and other AI-based pipelines, I investigate the ecology and evolution of insect phenotypic traits - within and across species. Currently, I am designing semantic segmentation models to parse in situ photos from citizen science platforms like iNaturalist. With these, I can test how the visual characteristics of habitats shape the coloration of ground-dwelling beetles.</p>
                             <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
                                 <a href="https://github.com/EGPostema/DrawerDissect" target="_blank" class="btn">DrawerDissect GitHub →</a>
+                                <a href="https://universe.roboflow.com/field-museum" target="_blank" class="btn">Try My Public Models →</a>
                                 <a href="https://www.youtube.com/watch?v=DGf7uaJCJQc" target="_blank" class="btn">Roboflow Webinar →</a>
                             </div>
                             
@@ -1279,7 +1317,7 @@
                                 </button>
 							    <div class="related-pubs-dropdown" id="ai-pubs">
 							        <div class="pub-link-item">
-							            <a href="http://doi.org/10.32942/X2QW84" target="_blank">DrawerDissect: Whole-drawer insect imaging, segmentation, and trait extraction using AI (PeerJ, in press)</a>
+							            <a href="https://doi.org/10.7717/peerj.21794" target="_blank">DrawerDissect: whole-drawer insect imaging, segmentation, and transcription using artificial intelligence (PeerJ, 2026)</a>
 							        </div>
 									<div class="pub-link-item">
 							            <a href="https://doi.org/10.1093/aesa/saag006" target="_blank">Perspectives on the use of artificial intelligence in entomology</a>
@@ -1294,12 +1332,13 @@
 
                     <!-- 3. Effects of Climate Change on Insects -->
 					<div class="research-card">
-					    <div class="research-image">
-					        <img src="photos/battus.jpg" alt="Temperature-induced phenotypic plasticity in pipevine swallowtails">
+					    <div class="research-image fit-contain">
+					        <img src="photos/mothwings.png" alt="Moth forewings from the most light-polluted sites, arranged by lightness and mottling">
+					        <span class="img-credit">Figure: Guarnieri et al., in prep</span>
 					    </div>
 					    <div class="research-content">
-					        <h3>Effects of Climate Change on Insect Traits</h3>
-					        <p>For ectotherms like insects, temperature plays an important role in development, survival, and fitness. I am interested in how phenotypic diversity may be constrained by temperature and other abiotic pressures, such as moisture level - and how these dynamics may shift under new climate regimes. To investigate these questions, I use data from historical collections, laboratory-reared insects, and artificial warming experiments in the field.</p>
+					        <h3>Anthropogenic Effects on Insect Traits</h3>
+					        <p>Human activity is reshaping insect environments through climate change, land use, and artificial light at night (ALAN). I am interested in how these pressures constrain and shift insect phenotypic diversity. For ectotherms like insects, temperature and moisture play an important role in development, survival, and fitness - and these dynamics may shift under new climate regimes. To investigate these questions, I use specimens from both historical collections and ongoing biodiversity surveys, along with laboratory-reared insects and artificial warming experiments in the field.</p>
 					        
 					        <div class="related-pubs-container">
                                 <button class="related-pubs-button" onclick="togglePublications('climate')">
@@ -1341,7 +1380,52 @@
         <!-- Art & Outreach Section -->
         <section id="art" class="reveal">
             <div class="container">
-                <h2>Art & Outreach</h2>
+                <h2>Teaching, Outreach & Artwork</h2>
+
+				<!-- Teaching & Outreach Gallery -->
+				<div class="gallery-section">
+				    <div class="carousel-container">
+				        <div class="carousel-wrapper">
+				            <div class="carousel-track" id="outreachCarousel">
+				                <figure class="carousel-item captioned">
+				                    <img src="outreach/meet-a-sci.png" alt="Meet a Scientist event at the Field Museum">
+				                    <figcaption>Meet a Scientist at the Field Museum: talking with visitors about the 2024 double-brood cicada emergence.</figcaption>
+				                </figure>
+				                <figure class="carousel-item captioned">
+				                    <img src="outreach/fieldvisit.png" alt="Collections assistant John D'Angelo showing preserved specimens to BIOL 201 students">
+				                    <figcaption>BIOL 201 students from Roosevelt learning about invertebrate diversity from FMNH collections assistant John D'Angelo.</figcaption>
+				                </figure>
+				                <figure class="carousel-item captioned">
+				                    <img src="outreach/worm-costume.png" alt="BIOL 201 students in Halloween costumes, and Elizabeth Postema dressed as a worm">
+				                    <figcaption>BIOL 201 Organismal Biology costume contest for Halloween!</figcaption>
+				                </figure>
+				                <figure class="carousel-item captioned">
+				                    <img src="outreach/girlscout.png" alt="Girl Scout tour of the insect collection">
+				                    <figcaption>A behind-the-scenes tour of the Field Museum's insect collection for Girl Scouts.</figcaption>
+				                </figure>
+				                <figure class="carousel-item captioned">
+				                    <img src="outreach/displaydrawer.png" alt="Display drawer on insect use of ephemeral resources">
+				                    <figcaption>Our winning entry in the Bohart Museum of Entomology's traveling display contest: artwork, specimens, and text on how insects use ephemeral resources.</figcaption>
+				                </figure>
+				                <figure class="carousel-item captioned">
+				                    <img src="outreach/20250729_135015.jpg" alt="Science and Digital Learning students presenting at the research symposium">
+				                    <figcaption>Science and Digital Learning students presenting at the end-of-summer research symposium.</figcaption>
+				                </figure>
+				                <figure class="carousel-item captioned">
+				                    <img src="outreach/tonycollect.jpg" alt="Tony Eisel collecting insects in the Rice Native Gardens">
+				                    <figcaption>Collecting pigmented insects in the Rice Native Gardens with FMNH Prince Fellow Tony Eisel.</figcaption>
+				                </figure>
+				                <figure class="carousel-item captioned">
+				                    <img src="outreach/learningtopin.jpg" alt="Students learning to pin insects">
+				                    <figcaption>Teaching high school Science and Digital Learning students to pin insects.</figcaption>
+				                </figure>
+				            </div>
+				        </div>
+				        <div class="carousel-nav prev" onclick="moveCarousel('outreachCarousel', -1)">‹</div>
+				        <div class="carousel-nav next" onclick="moveCarousel('outreachCarousel', 1)">›</div>
+				        <div class="carousel-dots" id="outreachDots"></div>
+				    </div>
+				</div>
 
                 <!-- Art -->
 				<div class="gallery-section">
@@ -1373,37 +1457,6 @@
 				        <div class="carousel-dots" id="artDots"></div>
 				    </div>
 				</div>
-
-				<!-- Outreach Gallery -->
-				<div class="gallery-section">
-				    <div class="carousel-container">
-				        <div class="carousel-wrapper">
-				            <div class="carousel-track" id="outreachCarousel">
-				                <div class="carousel-item">
-				                    <img src="outreach/meet-a-sci.png" alt="Meet-a-Scientist event">
-				                </div>
-				                <div class="carousel-item">
-				                    <img src="outreach/girlscout.png" alt="Girl Scout program">
-				                </div>
-				                <div class="carousel-item">
-				                    <img src="outreach/displaydrawer.png" alt="Display drawer">
-				                </div>
-				                <div class="carousel-item">
-				                    <img src="outreach/20250729_135015.jpg" alt="Outreach activity">
-				                </div>
-				                <div class="carousel-item">
-				                    <img src="outreach/tonycollect.jpg" alt="Tony collecting">
-				                </div>
-				                <div class="carousel-item">
-				                    <img src="outreach/learningtopin.jpg" alt="Learning activity">
-				                </div>
-				            </div>
-				        </div>
-				        <div class="carousel-nav prev" onclick="moveCarousel('outreachCarousel', -1)">‹</div>
-				        <div class="carousel-nav next" onclick="moveCarousel('outreachCarousel', 1)">›</div>
-				        <div class="carousel-dots" id="outreachDots"></div>
-				    </div>
-				</div>
             </div>
         </section>
 
@@ -1424,7 +1477,7 @@
                                 <span class="research-tag">Ecology & Evolution</span>
                                 <span class="research-tag">Animal coloration</span>
                                 <span class="research-tag">Computer vision</span>
-                                <span class="research-tag">Machine learning</span>
+                                <span class="research-tag">Visual ecology</span>
                                 <span class="research-tag">Natural history collections</span>
                             </div>
                             <div class="scholar-links">
@@ -1446,12 +1499,12 @@
 
                     <!-- Publication list (newest first) -->
                     <ol class="pub-rows" reversed>
-                        <li class="pub-row" data-doi="10.32942/X2QW84" data-first="true">
+                        <li class="pub-row" data-doi="10.7717/peerj.21794 10.32942/X2QW84" data-first="true">
                             <div class="pub-year">2026</div>
                             <div>
-                                <a class="pub-title" href="http://doi.org/10.32942/X2QW84" target="_blank">DrawerDissect: Whole-drawer insect imaging, segmentation, and trait extraction using AI</a>
+                                <a class="pub-title" href="https://doi.org/10.7717/peerj.21794" target="_blank">DrawerDissect: whole-drawer insect imaging, segmentation, and transcription using artificial intelligence</a>
                                 <div class="pub-authors"><strong>Postema, E.G.</strong>, Briscoe, L., Harder, C., Hancock, G.R.A., Guarnieri, L.D., Eisel, T., Welch, K., Fisher, N., Johnson, C., Souza, D., Sepulveda, T., Phillip, D., Baquiran, R., de Medeiros, B.A.S.</div>
-                                <div class="pub-venue">PeerJ <span class="pub-status">[in press]</span></div>
+                                <div class="pub-venue">PeerJ</div>
                             </div>
                         </li>
                         <li class="pub-row" data-doi="10.1093/aesa/saag006" data-first="false">
@@ -1524,8 +1577,8 @@
 					<div style="display: flex; align-items: center; justify-content: center; gap: 4rem; margin-top: 3rem;">
 					    <img src="photos/butterflyborder.png" alt="" style="height: 400px;">
 					    <div class="contact-info" style="min-width: 500px;">
-					        <a href="mailto:epostema@fieldmuseum.org" class="btn" style="text-decoration: none; display: block;">
-					            📧 epostema @ fieldmuseum.org
+					        <a href="mailto:egpostema@fieldmuseum.org" class="btn" style="text-decoration: none; display: block;">
+					            📧 egpostema @ fieldmuseum.org
 					        </a>
 					        <a href="https://github.com/EGPostema" target="_blank" class="btn" style="text-decoration: none; display: block;">
 					            💻 GitHub (EGPostema)
@@ -1718,34 +1771,41 @@
         async function loadCitations() {
             const rows = [...document.querySelectorAll('.pub-row[data-doi]')];
             const dois = [...new Set(rows.flatMap(r => r.dataset.doi.toLowerCase().split(/\s+/)))];
-            const counts = {}, ids = {};
+            const works = {};   // doi -> {id, count}
 
-            try {
-                const url = 'https://api.openalex.org/works?filter=doi:' + dois.join('|') +
-                    '&per-page=50&select=id,doi,cited_by_count&mailto=epostema@fieldmuseum.org';
-                const data = await (await fetch(url)).json();
-                data.results.forEach(w => {
-                    const d = w.doi.replace('https://doi.org/', '').toLowerCase();
-                    counts[d] = w.cited_by_count;
-                    ids[d] = w.id.split('/').pop();
-                });
-            } catch (e) { /* fall through to Crossref */ }
-
-            await Promise.all(dois.filter(d => !(d in counts)).map(async d => {
+            // Look up each DOI on OpenAlex; fall back to Crossref if OpenAlex doesn't have it.
+            await Promise.all(dois.map(async d => {
+                try {
+                    const r = await fetch('https://api.openalex.org/works/doi:' + d + '?select=id,cited_by_count');
+                    if (r.ok) {
+                        const w = await r.json();
+                        works[d] = { id: w.id.split('/').pop(), count: w.cited_by_count };
+                        return;
+                    }
+                } catch (e) { /* try Crossref */ }
                 try {
                     const j = await (await fetch('https://api.crossref.org/works/' + d)).json();
-                    counts[d] = j.message['is-referenced-by-count'];
+                    works[d] = { id: null, count: j.message['is-referenced-by-count'] };
                 } catch (e) { /* leave this DOI without a count */ }
             }));
 
             let any = false;
             rows.forEach(row => {
-                const known = row.dataset.doi.toLowerCase().split(/\s+/).filter(d => d in counts);
+                const known = row.dataset.doi.toLowerCase().split(/\s+/).filter(d => d in works);
                 if (!known.length) return;
                 any = true;
-                const n = known.reduce((sum, d) => sum + counts[d], 0);
+                // A preprint and its published version are summed, but if OpenAlex
+                // has already merged them into one work, that work is counted once.
+                const seen = new Set();
+                let n = 0;
+                known.forEach(d => {
+                    const w = works[d];
+                    if (w.id && seen.has(w.id)) return;
+                    if (w.id) seen.add(w.id);
+                    n += w.count;
+                });
                 row.dataset.cites = n;
-                const workIds = known.filter(d => ids[d]).map(d => ids[d]);
+                const workIds = [...seen];
                 const badge = document.createElement(n > 0 && workIds.length ? 'a' : 'span');
                 badge.className = 'pub-cites';
                 badge.textContent = 'Cited by ' + n;
