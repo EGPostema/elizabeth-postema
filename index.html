@@ -309,8 +309,15 @@
             grid-template-columns: 1fr 1fr;
         }
 
-        .research-card:nth-child(even) .research-image {
+        .research-card:nth-child(even) .research-image,
+        .research-card:nth-child(even) .research-image-stack {
             order: 2;
+        }
+
+        .research-image-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
         }
 
         .research-card:nth-child(even) .research-content {
@@ -724,6 +731,13 @@
             font-size: 0.95rem;
         }
 
+        .pub-controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
         .pub-filter {
             display: flex;
             gap: 0.5rem;
@@ -940,12 +954,14 @@
                 padding: 3rem 1.5rem;
             }
 
-            .research-card {
+            .research-card,
+            .research-card:nth-child(even) {
                 grid-template-columns: 1fr;
                 gap: 1.5rem;
             }
 
             .research-card:nth-child(even) .research-image,
+            .research-card:nth-child(even) .research-image-stack,
             .research-card:nth-child(even) .research-content {
                 order: initial;
             }
@@ -1299,8 +1315,13 @@
 
                     <!-- 2. Computer Vision (AI) for Insect Ecology -->
                     <div class="research-card">
-                        <div class="research-image">
-                            <img src="photos/substrate-seg.png" alt="Semantic segmentation of a tiger beetle photo, labeling the beetle, vegetation, plant debris, pebbles, and soil">
+                        <div class="research-image-stack">
+                            <div class="research-image">
+                                <img src="photos/drawerdissect.png" alt="DrawerDissect detection and segmentation models help crop and mask specimens">
+                            </div>
+                            <div class="research-image">
+                                <img src="photos/substrate-seg.png" alt="Semantic segmentation of a tiger beetle photo, labeling the beetle, vegetation, plant debris, pebbles, and soil">
+                            </div>
                         </div>
                         <div class="research-content">
                             <h3>Computer Vision (AI) for Insect Ecology</h3>
@@ -1491,9 +1512,15 @@
                     <!-- Filter -->
                     <div class="scholar-toolbar">
                         <span><span id="pub-count">8 publications</span><span id="cite-total"></span></span>
-                        <div class="pub-filter" role="group" aria-label="Filter publications">
-                            <button type="button" data-filter="all" aria-pressed="true">All</button>
-                            <button type="button" data-filter="first" aria-pressed="false">First author</button>
+                        <div class="pub-controls">
+                            <div class="pub-filter" role="group" aria-label="Filter publications">
+                                <button type="button" data-filter="all" aria-pressed="true">All</button>
+                                <button type="button" data-filter="first" aria-pressed="false">First author</button>
+                            </div>
+                            <div class="pub-filter" role="group" aria-label="Sort publications">
+                                <button type="button" data-sort="newest" aria-pressed="true">Newest</button>
+                                <button type="button" data-sort="cited" aria-pressed="false">Most cited</button>
+                            </div>
                         </div>
                     </div>
 
@@ -1504,7 +1531,7 @@
                             <div>
                                 <a class="pub-title" href="https://doi.org/10.7717/peerj.21794" target="_blank">DrawerDissect: whole-drawer insect imaging, segmentation, and transcription using artificial intelligence</a>
                                 <div class="pub-authors"><strong>Postema, E.G.</strong>, Briscoe, L., Harder, C., Hancock, G.R.A., Guarnieri, L.D., Eisel, T., Welch, K., Fisher, N., Johnson, C., Souza, D., Sepulveda, T., Phillip, D., Baquiran, R., de Medeiros, B.A.S.</div>
-                                <div class="pub-venue">PeerJ</div>
+                                <div class="pub-venue">PeerJ · Bioinformatics Tool</div>
                             </div>
                         </li>
                         <li class="pub-row" data-doi="10.1093/aesa/saag006" data-first="false">
@@ -1730,7 +1757,22 @@
             dropdown.classList.toggle('active');
         }
 
-        // Publication filter (All / First author)
+        // Publication filter (All / First author) and sort (Newest / Most cited)
+        let pubFilter = 'all';
+        let pubSort = 'newest';
+        const pubList = document.querySelector('.pub-rows');
+        [...pubList.children].forEach((row, i) => row.dataset.order = i);
+
+        function renderPubs() {
+            const rows = [...pubList.children];
+            rows.sort(pubSort === 'cited'
+                ? (a, b) => (Number(b.dataset.cites) || 0) - (Number(a.dataset.cites) || 0)
+                            || a.dataset.order - b.dataset.order
+                : (a, b) => a.dataset.order - b.dataset.order);
+            rows.forEach(row => pubList.appendChild(row));
+            applyPubFilter(pubFilter);
+        }
+
         function applyPubFilter(filter) {
             const rows = document.querySelectorAll('.pub-row');
             let shown = 0;
@@ -1740,10 +1782,10 @@
                 row.hidden = !visible;
                 if (!visible) return;
                 shown++;
-                // Show each year label only on the first visible row of that year
+                // Newest: show each year only on its first row. Most cited: show every year.
                 const yearEl = row.querySelector('.pub-year');
                 const year = yearEl.textContent.trim();
-                yearEl.classList.toggle('repeat', year === lastYear);
+                yearEl.classList.toggle('repeat', pubSort === 'newest' && year === lastYear);
                 lastYear = year;
             });
             document.getElementById('pub-count').textContent =
@@ -1819,17 +1861,27 @@
 
             if (any) {
                 document.getElementById('cite-note').hidden = false;
-                updateCiteTotal();
+                renderPubs();
             }
         }
 
         loadCitations();
 
-        document.querySelectorAll('.pub-filter button').forEach(btn => {
+        document.querySelectorAll('[data-filter]').forEach(btn => {
             btn.addEventListener('click', () => {
-                document.querySelectorAll('.pub-filter button').forEach(b =>
+                document.querySelectorAll('[data-filter]').forEach(b =>
                     b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-                applyPubFilter(btn.dataset.filter);
+                pubFilter = btn.dataset.filter;
+                applyPubFilter(pubFilter);
+            });
+        });
+
+        document.querySelectorAll('[data-sort]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('[data-sort]').forEach(b =>
+                    b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+                pubSort = btn.dataset.sort;
+                renderPubs();
             });
         });
 
